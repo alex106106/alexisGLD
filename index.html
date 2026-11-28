@@ -11,6 +11,11 @@
     <!-- Bootstrap + main styles -->
 	<link rel="stylesheet" href="assets/css/style.css">
     <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
         .project-img-wrapper {
             position: relative;
             overflow: hidden;
@@ -58,13 +63,90 @@
             font-weight: 600;
             cursor: pointer;
         }
+
+        /* Marca compacta en navbar móvil */
+        .mobile-brand-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #F85C70;
+            margin-right: 8px;
+        }
+
+        /* Ajustes responsivos para tablets y móviles */
+        @media (max-width: 991.98px) {
+            .header {
+                height: auto !important;
+                min-height: 78vh;
+                background-position: center center !important;
+                background-size: cover !important;
+                padding-bottom: 3.5rem;
+            }
+            .header .header-content {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                transform: none !important;
+                padding-top: 4.5rem;
+                padding-bottom: 2rem;
+                width: 100%;
+            }
+            .header .header-subtitle {
+                font-size: 1.35rem !important;
+                margin-bottom: 0.35rem;
+            }
+            .header .header-title {
+                font-size: clamp(2.1rem, 8.5vw, 3.4rem) !important;
+                line-height: 1.15 !important;
+                margin-bottom: 0.75rem !important;
+                word-wrap: break-word;
+            }
+            .header .header-mono {
+                font-size: 0.95rem !important;
+                letter-spacing: 2px !important;
+            }
+            .navbar .brand {
+                display: none !important;
+            }
+            .about-section .about-card {
+                padding: 2.25rem 1.5rem !important;
+                border-right: none !important;
+                border-bottom: 1px solid #dee2e6;
+            }
+            .about-section .about-card:last-child {
+                border-bottom: none;
+            }
+            .about-section .about-card .line {
+                margin-bottom: 1.5rem !important;
+            }
+            .about-section .about-card .mt40 {
+                margin-top: 1rem !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .section {
+                padding: 3rem 0 !important;
+            }
+            .project-img-fixed,
+            .project-img-contain {
+                height: 210px;
+            }
+            .card {
+                margin-bottom: 1.5rem;
+            }
+            .modal-dialog {
+                margin: 0.5rem;
+            }
+        }
     </style>
 </head>
 <body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
     <header class="header">
         <div class="container">
             <div class="d-flex justify-content-between align-items-center pt-3">
-                <ul class="social-icons mb-0">
+                <ul class="social-icons mb-0 pl-0">
                     <li class="social-item">
                         <a class="social-link text-light" href="https://github.com/alex106106" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                             <i class="ti-github" aria-hidden="true"></i>
@@ -83,12 +165,16 @@
         </div>
     </header>
 
-    <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white" data-spy="affix" data-offset-top="510">
+    <nav class="navbar sticky-top navbar-expand-lg navbar-light bg-white shadow-sm" data-spy="affix" data-offset-top="510">
         <div class="container">
+            <a class="navbar-brand d-flex align-items-center d-lg-none" href="#home">
+                <img src="assets/imgs/profile.jpg" alt="Alexis Galindo" class="mobile-brand-avatar">
+                <span class="font-weight-bold text-dark" style="font-size: 1rem;">Alexis Galindo</span>
+            </a>
             <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse mt-sm-20 navbar-collapse" id="navbarSupportedContent">
+            <div class="collapse mt-2 mt-lg-0 navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item">
                         <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
@@ -111,7 +197,7 @@
                     <li class="nav-item">
                         <a href="#portfolio" class="nav-link" data-i18n="nav_projects">Projects</a>
                     </li>
-                    <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item ml-lg-3 mt-2 mb-2 my-lg-0">
                         <button type="button" class="btn btn-outline-danger btn-sm lang-switch-btn" onclick="toggleLanguage()" id="navLangBtn">
                             <i class="ti-world mr-1"></i> ES
                         </button>
@@ -142,7 +228,7 @@
                     <li><span data-i18n="info_phone_label">Phone</span> : 664 442 7499</li>
                     <li><span data-i18n="info_location_label">Location</span> : <span data-i18n="info_location_val">State of Mexico</span></li>
                 </ul>
-                <ul class="social-icons pt-3">
+                <ul class="social-icons pt-3 pl-0">
                     <li class="social-item">
                         <a class="social-link" href="https://github.com/alex106106" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                             <i class="ti-github" aria-hidden="true"></i>
@@ -154,7 +240,7 @@
                 <h3 class="font-weight-light" data-i18n="about_exp_title">My Expertise</h3>
                 <span class="line mb-5"></span>
                 <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-mobile icon-lg"></i></div>
+                    <div class="col-2 col-sm-1 text-danger pt-1"><i class="ti-mobile icon-lg"></i></div>
                     <div class="col-10 ml-auto mr-3">
                         <h6 data-i18n="exp_1_title">Android & Security</h6>
                         <p class="subtitle" data-i18n="exp_1_desc">Kotlin, Jetpack Compose, MVVM, Room/SQLite, Firebase, and 3072-bit RSA / AES-256-GCM encryption.</p>
@@ -162,7 +248,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-server icon-lg"></i></div>
+                    <div class="col-2 col-sm-1 text-danger pt-1"><i class="ti-server icon-lg"></i></div>
                     <div class="col-10 ml-auto mr-3">
                         <h6 data-i18n="exp_2_title">Backend & Microservices</h6>
                         <p class="subtitle" data-i18n="exp_2_desc">C# (.NET Web API), Node.js, Express, REST APIs, Cloud Functions, and Oracle PL/SQL.</p>
@@ -170,7 +256,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-1 text-danger pt-1"><i class="ti-layout icon-lg"></i></div>
+                    <div class="col-2 col-sm-1 text-danger pt-1"><i class="ti-layout icon-lg"></i></div>
                     <div class="col-10 ml-auto mr-3">
                         <h6 data-i18n="exp_3_title">Fullstack & Automation</h6>
                         <p class="subtitle" data-i18n="exp_3_desc">React, TypeScript, JavaScript, financial statement processing, and CI/CD (GitHub Actions, Render).</p>
@@ -184,7 +270,7 @@
     <!--Resume Section-->
     <section class="section" id="resume">
         <div class="container">
-            <h2 class="mb-5"><span class="text-danger" data-i18n="resume_heading_accent">My</span> <span data-i18n="resume_heading_main">Resume</span></h2>
+            <h2 class="mb-4 mb-md-5"><span class="text-danger" data-i18n="resume_heading_accent">My</span> <span data-i18n="resume_heading_main">Resume</span></h2>
             <div class="row">
                 <div class="col-md-6 col-lg-4">
                     <div class="card">
@@ -202,7 +288,7 @@
                             </p>
                             <hr>
                             <h6 class="title text-danger" data-i18n="job_2_date">2024 - Present</h6>
-                            <p data-i18n="job_2_title">Freelance - Android Developer | Ferly, Personal Ferly Application</p>
+                            <p data-i18n="job_2_title">Freelance - Android Developer | Ferly, Personal Safety Application</p>
                             <p class="subtitle" data-i18n="job_2_desc">
                                 Developed Ferly with Kotlin, Jetpack Compose, MVVM, Firebase (Auth, Realtime Database, FCM), Room, and Node.js Cloud Functions. Implemented end-to-end chat encryption (3072-bit RSA, AES-256-GCM) and key recovery via passphrase and PBKDF2-HMAC-SHA256.
                             </p>
@@ -289,19 +375,19 @@
     <!-- Portfolio Section -->
     <section class="section bg-custom-gray" id="portfolio">
         <div class="container">
-            <h1 class="mb-5"><span class="text-danger" data-i18n="port_heading_accent">Featured</span> <span data-i18n="port_heading_main">Systems & Apps</span></h1>
+            <h1 class="mb-4 mb-md-5"><span class="text-danger" data-i18n="port_heading_accent">Featured</span> <span data-i18n="port_heading_main">Systems & Apps</span></h1>
             <div class="portfolio">
                 <div class="row"> 
                     <!-- 1. App Ferly -->
                     <div class="col-md-6 mb-4">
                         <div class="portfolio-item">
                             <div class="project-img-wrapper" onclick="openImageModal('assets/imgs/ferly-app.png', 'proj_1_title')">
-                                <img src="assets/imgs/ferly-app.png" class="project-img-contain" alt="Ferly Personal Ferly Android App">
+                                <img src="assets/imgs/ferly-app.png" class="project-img-contain" alt="Ferly Personal Safety Android App">
                                 <span class="zoom-badge"><i class="ti-zoom-in"></i> <span data-i18n="zoom_badge">Click to enlarge</span></span>
                             </div>
                             <div class="text-holder mt-3">
-                                <h6 class="title" data-i18n="proj_1_title">Ferly — Personal Ferly Application</h6>
-                                <p class="subtitle" data-i18n="proj_1_desc">Android Ferly app built with Kotlin, Jetpack Compose, MVVM, Firebase, and Room. Features end-to-end encrypted chat (3072-bit RSA and AES-256-GCM), PBKDF2-HMAC-SHA256 key recovery, and Node.js Cloud Functions.</p>
+                                <h6 class="title" data-i18n="proj_1_title">Ferly — Personal Safety Application</h6>
+                                <p class="subtitle" data-i18n="proj_1_desc">Android safety app built with Kotlin, Jetpack Compose, MVVM, Firebase, and Room. Features end-to-end encrypted chat (3072-bit RSA and AES-256-GCM), PBKDF2-HMAC-SHA256 key recovery, and Node.js Cloud Functions.</p>
                             </div>   
                         </div>             
                     </div>
@@ -419,7 +505,7 @@
                 job_1_title: "Freelance - Backend/Frontend Developer | Client Project (Confidential)",
                 job_1_desc: "Extracted and structured transactions from UBS and BBVA PDF bank statements with manual column mapping, editable classification, balance reconciliation, Excel/CSV reporting, and historical exchange rates using React, Node.js, and Express (GitHub Pages & Render).",
                 job_2_date: "2024 - Present",
-                job_2_title: "Freelance - Android Developer | Ferly, Personal Ferly Application",
+                job_2_title: "Freelance - Android Developer | Ferly, Personal Safety Application",
                 job_2_desc: "Developed Ferly with Kotlin, Jetpack Compose, MVVM, Firebase (Auth, Realtime Database, FCM), Room, and Node.js Cloud Functions. Implemented end-to-end chat encryption (3072-bit RSA, AES-256-GCM) and key recovery via passphrase and PBKDF2-HMAC-SHA256.",
                 job_3_date: "Sep 2024 - Present",
                 job_3_title: "Grupo Salinas - Backend Developer | Mexico City",
@@ -442,8 +528,8 @@
                 port_heading_accent: "Featured",
                 port_heading_main: "Systems & Apps",
                 zoom_badge: "Click to enlarge",
-                proj_1_title: "Ferly — Personal Ferly Application",
-                proj_1_desc: "Android Ferly app built with Kotlin, Jetpack Compose, MVVM, Firebase, and Room. Features end-to-end encrypted chat (3072-bit RSA and AES-256-GCM), PBKDF2-HMAC-SHA256 key recovery, and Node.js Cloud Functions.",
+                proj_1_title: "Ferly — Personal Safety Application",
+                proj_1_desc: "Android safety app built with Kotlin, Jetpack Compose, MVVM, Firebase, and Room. Features end-to-end encrypted chat (3072-bit RSA and AES-256-GCM), PBKDF2-HMAC-SHA256 key recovery, and Node.js Cloud Functions.",
                 proj_2_title: "Digital Greeting Cards System",
                 proj_2_desc: "Corporate recognition platform that enables directors, trainers, managers, and team members to send personalized birthday and celebration cards to each other across the organization.",
                 proj_3_title: "Newsletter Bulk Mailing System",
@@ -550,6 +636,16 @@
             document.getElementById('imagePreviewTitle').textContent = translations[currentLang][titleKey] || titleKey;
             $('#imagePreviewModal').modal('show');
         }
+
+        // Cierra el menú hamburguesa automáticamente al tocar un enlace en celular
+        document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.getElementById('navbarSupportedContent');
+                if (navbarCollapse.classList.contains('show')) {
+                    $(navbarCollapse).collapse('hide');
+                }
+            });
+        });
 
         document.addEventListener('DOMContentLoaded', () => {
             applyLanguage(currentLang);
